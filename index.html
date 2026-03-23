@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cards Against Affordability — The Card Game for People Who Can't Afford Rent</title>
+  <meta name="description" content="A dark comedy card game about the cost of living. Pick your cards. Get judged. Share your suffering.">
+  <meta property="og:title" content="Cards Against Affordability">
+  <meta property="og:description" content="The card game for the economically distressed.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="screen active">
+    <h1 class="title">Cards Against Affordability</h1>
+    <p class="subtitle">THE CARD GAME FOR PEOPLE WHO CAN'T AFFORD RENT</p>
+    <p id="loading-text" class="loading-text">Calculating your net worth...</p>
+    <div class="loading-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <header class="game-header">
+      <h1 class="game-title">Cards Against Affordability</h1>
+      <div class="game-stats">
+        <span id="round-display">Round 1</span>
+        <span id="score-display">Avg: —</span>
+      </div>
+    </header>
+
+    <!-- BLACK CARD AREA -->
+    <div class="black-card-area">
+      <div id="black-card" class="card black-card">
+        <div class="card-inner">
+          <p id="black-card-text" class="card-text"></p>
+          <span class="card-footer">Cards Against Affordability®</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SELECTED WHITE CARD (shown during judging/result) -->
+    <div id="selected-area" class="selected-area hidden">
+      <div class="plus-sign">+</div>
+      <div id="selected-card" class="card white-card selected-white">
+        <div class="card-inner">
+          <p id="selected-card-text" class="card-text"></p>
+          <span class="card-footer">Not Financial Advice</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JUDGING STATE -->
+    <div id="judging-area" class="judging-area hidden">
+      <p id="judging-text" class="judging-text"></p>
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- RESULT STATE -->
+    <div id="result-area" class="result-area hidden">
+      <p id="result-judgment" class="result-judgment"></p>
+      <div id="result-score" class="result-score"></div>
+      <p id="result-oneliner" class="result-oneliner"></p>
+      <div class="result-buttons">
+        <button id="btn-share" class="btn btn-share">Share This</button>
+        <button id="btn-next" class="btn btn-next">Next Round</button>
+        <button id="btn-new" class="btn btn-new">New Game</button>
+      </div>
+    </div>
+
+    <!-- SUBMIT BUTTON -->
+    <div id="submit-area" class="submit-area hidden">
+      <button id="btn-submit" class="btn btn-submit">Submit</button>
+    </div>
+
+    <!-- HAND OF WHITE CARDS -->
+    <div id="hand" class="hand"></div>
+
+    <!-- LIFETIME SCORE OVERLAY -->
+    <div id="lifetime-overlay" class="lifetime-overlay hidden">
+      <div class="lifetime-card">
+        <h2>Lifetime Suffering Score</h2>
+        <div id="lifetime-score" class="lifetime-score"></div>
+        <p id="lifetime-flavor" class="lifetime-flavor"></p>
+        <button id="btn-continue" class="btn btn-next">Keep Suffering</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE CARD (off-screen for capture) -->
+  <div id="share-card" class="share-card">
+    <div class="share-header">CARDS AGAINST AFFORDABILITY</div>
+    <div class="share-cards">
+      <div class="share-black-card">
+        <p id="share-black-text"></p>
+        <span class="share-card-label">Cards Against Affordability®</span>
+      </div>
+      <div class="share-plus">+</div>
+      <div class="share-white-card">
+        <p id="share-white-text"></p>
+        <span class="share-card-label">Not Financial Advice</span>
+      </div>
+    </div>
+    <div class="share-divider"></div>
+    <div class="share-verdict">
+      <p class="share-verdict-label">THE VERDICT:</p>
+      <p id="share-score-text" class="share-score"></p>
+      <p id="share-oneliner-text" class="share-oneliner"></p>
+    </div>
+    <div class="share-footer">
+      <p>#CardsAgainstAffordability</p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden">Cope. Share. Repeat.</div>
+
+  <script src="game.js"></script>
+</body>
+</html>
